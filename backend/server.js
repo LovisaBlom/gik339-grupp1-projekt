@@ -46,30 +46,30 @@ server.get('/products/:id', (req, res) => {
 });
 
 server.post('/products', (req, res) => {
-    if (!req.body || typeof req.body !== "object" || Array.isArray(req.body)) {
-        return res.status(400).json({ error: "Invalid request body" });
+    if (!req.body || typeof req.body !== "object" || Array.isArray(req.body)) { //Använt denna kod i resources.js
+        return res.status(400).json({ error: "Invalid request body" }); //Använt denna kod i resources.js
     }
 
     const { name, description, price, category, available } = req.body;
 
-    if (!name || !description || !price || !category || available === undefined) {
-        return res.status(400).json({ error: "Missing required fields" });
+    if (!name || !description || !price || !category || available === undefined) { //Använt denna kod i resources.js
+        return res.status(400).json({ error: "Missing required fields" }); //Använt denna kod i resources.js
     }
 
-    if (typeof name !== 'string' || typeof description !== 'string' || typeof category !== 'string') {
-        return res.status(400).json({ error: "Invalid data types" });
+    if (typeof name !== 'string' || typeof description !== 'string' || typeof category !== 'string') { //Använt denna kod i resources.js
+        return res.status(400).json({ error: "Invalid data types" }); //Använt denna kod i resources.js
     }
 
-    if (name.trim() === "" || description.trim() === "" || category.trim() === "") {
-        return res.status(400).json({ error: "Fields cannot be empty" });
+    if (name.trim() === "" || description.trim() === "" || category.trim() === "") { //Använt denna kod i resources.js
+        return res.status(400).json({ error: "Fields cannot be empty" }); //Använt denna kod i resources.js
     }
 
-    if (!Number.isFinite(price) || price <= 0) {
-        return res.status(400).json({ error: "Invalid price" });
+    if (!Number.isFinite(price) || price <= 0) { //Använt denna kod i resources.js
+        return res.status(400).json({ error: "Invalid price" }); //Använt denna kod i resources.js
     }
 
-    if (typeof available !== 'boolean') {
-        return res.status(400).json({ error: "Invalid available value" });
+    if (typeof available !== 'boolean') { //Använt denna kod i resources.js
+        return res.status(400).json({ error: "Invalid available value" }); //Använt denna kod i resources.js
     }
 const id = nextId++;
 
@@ -98,8 +98,8 @@ const productId = Number(req.params.id);
     if (!product) {
         return res.status(404).json({ error: "Product not found" });
     }
-if (!req.body || typeof req.body !== "object" || Array.isArray(req.body)) {
-        return res.status(400).json({ error: "Invalid request body" });
+if (!req.body || typeof req.body !== "object" || Array.isArray(req.body)) { //Använt denna kod i resources.js
+        return res.status(400).json({ error: "Invalid request body" }); //Använt denna kod i resources.js
     }
     const { name, description, price, category, available } = req.body;
 
