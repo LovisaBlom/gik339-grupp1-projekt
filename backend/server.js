@@ -2,7 +2,10 @@ const express = require("express");
 const server = express(); 
 const PORT = 3000; 
 
-server.use(express.json());
+server.use(express.json()); 
+
+const resources = require('./routes/resources'); //Lovisas kod
+server.use(resources); //Lovisas kod
 
 const products = [
     {
