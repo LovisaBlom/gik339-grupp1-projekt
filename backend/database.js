@@ -13,11 +13,12 @@ db.prepare(`
 
 CREATE TABLE IF NOT EXISTS products (
 id INTEGER PRIMARY KEY AUTOINCREMENT,
-name TEXT,
-description TEXT,
-price REAL,
-category TEXT,
-available INTEGER)
+name TEXT NOT NULL,
+description TEXT NOT NULL,
+price REAL NOT NULL CHECK (price > 0),
+category TEXT NOT NULL,
+available INTEGER NOT NULL CHECK (available IN (0, 1))
+)
 
 `).run();
 

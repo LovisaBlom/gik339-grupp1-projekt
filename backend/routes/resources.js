@@ -2,11 +2,23 @@ const db = require('../database');
 const express = require('express');
 const router = express.Router();
 
+const {
+  addResourceSql,
+  getAllResourcesSql,
+  getResourceByIdSql,
+  updateResourceSql,
+  deleteResourceSql
+} = require('../queries'); 
+
 //GET_endpoint som hämtar alla produkter.
 router.get('/products', (req, res) => {
     try {
-        const products = db.prepare('SELECT * FROM products').all(); // Hämtar alla produkter från databasen.
-        return res.json(products); // Skickar tillbaka produkterna som JSON.
+        const products = db.prepare(getAllResourcesSql).all(); // Hämtar alla produkter från databasen.
+        const formattedProducts = products.map(product => ({
+            ...product,
+            available: Boolean(product.available) // Konverterar available till boolean.
+        }));
+        return res.json(formattedProducts); // Skickar tillbaka produkterna som JSON.
     } catch (error) {
         return res.status(500).json({ error: 'Failed to get products' });
     }
@@ -14,18 +26,19 @@ router.get('/products', (req, res) => {
 
 //GET_endpoint som hämtar en produkt baserat på dess id.
 router.get('/products/:id', (req, res) => {
-    const productId = req.params.id; // Hämtar id från URL:en.
+    const productId = Number(req.params.id); // Hämtar id från URL:en.
 
     if (!Number.isInteger(Number(productId)) || Number(productId) <= 0) {
         return res.status(400).json({error: "Invalid product ID"});
     }
 
     try {    
-        const product = db.prepare('SELECT * FROM products WHERE id = ?').get(productId); //Hämtar produkten med det specifika id:t.
+        const product = db.prepare(getResourceByIdSql).get(productId); //Hämtar produkten med det specifika id:t.
     
         if (!product) {
         return res.status(404).json({ error: 'Product not found' });
         }
+        product.available = Boolean(product.available);
         return res.json(product); // Skickar tillbaka produkten som JSON.
     } catch (error) {
         return res.status(500).json({ error: 'Failed to get product' });
@@ -58,38 +71,38 @@ router.post('/products', (req, res) => {
         return res.status(400).json({ error: "Invalid available value" }); //Natalies kod
     }
 
-        try {
-     const insertProduct = db.prepare(`
-        INSERT INTO products (name, description, price, category, available)   
-        VALUES (?, ?, ?, ?, ?);
-     `);
+    try {
+        const result = db.prepare(addResourceSql).run(
+            name,
+            description,
+            category,
+            price,
+            available ? 1 : 0
+        );
 
-     const result = insertProduct.run(name, description, price, category, available ? 1 : 0); // Kör SQL-frågan för att lägga till produkten i databasen. 
-
-     return res.status(201).json({
-        id: Number(result.lastInsertRowid),
-        name,
-        description,
-        price,
-        category,
-        available
-     });
-    } catch (error) {
+        const newProduct = db.prepare(getResourceByIdSql).get(result.lastInsertRowid); // Hämtar den nyligen tillagda produkten från databasen.
+        newProduct.available = Boolean(newProduct.available); // Konverterar available till boolean.
+        return res.status(201).json(newProduct); // Skickar tillbaka den nyligen tillagda produkten som JSON.
+    } 
+    
+    catch (error) {
         return res.status(500).json({ error: 'Failed to add product' });
     }
 });
 
 //PUT-endpoint som uppdaterar en befentlig produkt
-router.put('/products', (req, res) => {
+router.put('/products/:id', (req, res) => {
+    const productId = Number(req.params.id); 
+
+     if (!Number.isInteger(productId) || productId <= 0) {
+        return res.status(400).json({error: "Invalid product ID"});
+    }
+    
     if (!req.body || typeof req.body !== "object" || Array.isArray(req.body)) { //Natalies kod
         return res.status(400).json({ error: "Invalid request body" }); //Natalies kod
     }
-    
-    const {id, name, description, price, category, available } = req.body; // Hämtar produktdata från request body.
 
-    if (!Number.isInteger(id) || id <= 0) {
-        return res.status(400).json({error: "Invalid product ID"});
-    }
+    const {name, description, price, category, available } = req.body; // Hämtar produktdata från request body.
 
     if (name === undefined || description === undefined || price === undefined || category === undefined || available === undefined) { // Delvis Natalies kod
         return res.status(400).json({ error: "Missing required fields" }); //Natalies kod
@@ -111,46 +124,44 @@ router.put('/products', (req, res) => {
     }
     
     try {
-     const updateProduct = db.prepare(`
-        UPDATE products
-        SET name = ?, description = ?, price = ?, category = ?, available = ?
-        WHERE id = ?;
-     `);
-    
-     const result = updateProduct.run(name, description, price, category, available ? 1 : 0, id); // Kör SQL-frågan för att uppdatera produkten i databasen.
+        const result = db.prepare(updateResourceSql).run(
+            name,
+            description,
+            category,
+            price,
+            available ? 1 : 0,
+            productId
+        );
 
-     if (result.changes === 0) {
-        return res.status(404).json({ error: 'Product not found' });
-     }
+        if (result.changes === 0) {
+            return res.status(404).json({ error: 'Product not found' });
+        }
 
-     return res.status(200).json({message: 'Product updated successfully'});
-    } catch (error) { 
-        return res.status(500).json({ error: 'Failed to update product'});
+        const updatedProduct = db.prepare(getResourceByIdSql).get(productId); // Hämtar den nyligen uppdaterade produkten från databasen.
+        updatedProduct.available = Boolean(updatedProduct.available);
+        return res.json(updatedProduct); // Skickar tillbaka den nyligen uppdaterade produkten som JSON.
+    } catch (error) {
+        return res.status(500).json({ error: 'Failed to update product' });
     }
 });
 
 router.delete('/products/:id', (req, res) => {
-    const productId = req.params.id; // Hämtar id från URL:en.
+    const productId = Number(req.params.id); // Hämtar id från URL:en.
 
-    if (!Number.isInteger(Number(productId)) || Number(productId) <= 0) {
+    if (!Number.isInteger(productId) || productId <= 0) {
         return res.status(400).json({error: "Invalid product ID"});
     }
 
-     try {
-     const deleteProduct = db.prepare(`
-     DELETE FROM products
-     WHERE id = ?;`);
+    try {
+        const result = db.prepare(deleteResourceSql).run(productId); // Tar bort produkten med det specifika id:t från databasen.
 
-     const result = deleteProduct.run(productId);
+        if (result.changes === 0) {
+            return res.status(404).json({ error: 'Product not found' });
+        }
 
-     if (result.changes === 0) {
-        return res.status(404).json({error:'Product not deleted'});
-     }
-
-        return res.status(200).json({message: 'Product deleted successfully'});
-    } 
-    catch (error) {
-        return res.status(500).json({error: 'Failed to delete the product'});
+        return res.status(204).send(); // Skickar tillbaka en 204 No Content-statuskod för att indikera att borttagningen lyckades.
+    } catch (error) {
+        return res.status(500).json({ error: 'Failed to delete product' });
     }
 });
 
