@@ -71,3 +71,58 @@ section h2 {
   width: 100%;
   padding: 10px;
 }
+
+/*Spara-knappen */
+#product-form button {
+  background-color: #8b634b;
+  color: #fffcf6;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 8px;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/*När muspekaren hålls över knappen */
+#product-form button:hover {
+  background-color: #493326;
+}
+
+/*Tillgänglighetrutan */
+#product-form input[type="checkbox"] {
+  accent-color: #8b634b;
+  margin-right: 8px;
+  transform: scale(1.2);
+}
+
+/*Meddelande efter att en produkt sparats */
+#message {
+  margin-top: 20px;
+  font-weight: bold;
+  color: #493326;
+}
+
+/*Mjuk skugga runt sektionerna */
+section {
+  box-shadow: 0 4px 12px rgba(73, 51, 38, 0.08);
+}
+
+/*Anpassning för mindre skärmar */
+@media (max-width: 576px) {
+  header {
+    padding: 30px 15px;
+  }
+
+  header h1 {
+    font-size: 32px;
+  }
+
+  main {
+    padding: 0 12px;
+  }
+
+  section {
+    padding: 20px;
+  }
+}
