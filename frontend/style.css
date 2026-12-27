@@ -1,0 +1,73 @@
+/*grundutseendet */
+body {
+  background-color: #f4ebdd;
+  color: #493326;
+  font-family: Georgia, serif;
+  margin: 0;
+}
+
+/* Sidans översta del */
+header {
+  background-color: #493326;
+  color: #fffcf6;
+  text-align: center;
+  padding: 45px 20px;
+}
+
+/*Caféets rubrik */
+header h1 {
+  font-size: 42px;
+  margin: 0;
+  letter-spacing: 1px;
+}
+
+/*Huvudinnehållet */
+main {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+/*Varje avsnitt på sidan */
+section {
+  background-color: #fffcf6;
+  padding: 30px;
+  margin-bottom: 30px;
+  border-radius: 15px;
+}
+
+/*Rbriker i sidans avsnitt */
+section h2 {
+  color: #6b4936;
+  font-size: 26px;
+  margin-bottom: 25px;
+  border-bottom: 2px solid #d8c3a5;
+  padding-bottom: 12px;
+}
+
+/* Lite luft runt produktlistan */
+#products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+}
+
+/*Formulärets utseende */
+#product-form {
+  max-width: 600px;
+}
+
+/* Texten ovanför varje fält */
+#product-form label {
+  display: block;
+  margin-top: 15px;
+  margin-bottom: 6px;
+  font-weight: bold;
+}
+
+/* Formulärets textfält */
+#product-form input:not([type="checkbox"]),
+#product-form textarea {
+  width: 100%;
+  padding: 10px;
+}
