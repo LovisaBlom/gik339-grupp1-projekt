@@ -45,7 +45,7 @@ section h2 {
   padding-bottom: 12px;
 }
 
-/* Lite luft runt produktlistan */
+/*Lite luft runt produktlistan */
 #products {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
