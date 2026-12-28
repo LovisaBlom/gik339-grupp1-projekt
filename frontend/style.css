@@ -6,19 +6,22 @@ body {
   margin: 0;
 }
 
-/* Sidans översta del */
+/* Sidans header */
 header {
   background-color: #493326;
   color: #fffcf6;
   text-align: center;
-  padding: 45px 20px;
+  padding: 55px 20px;
+  box-shadow: 0 4px 12px rgba(73, 51, 38, 0.15);
 }
 
 /*Caféets rubrik */
 header h1 {
-  font-size: 42px;
+  font-family: Georgia, serif;
+  font-size: 46px;
+  font-weight: bold;
   margin: 0;
-  letter-spacing: 1px;
+  letter-spacing: 2px;
 }
 
 /*Huvudinnehållet */
@@ -36,7 +39,7 @@ section {
   border-radius: 15px;
 }
 
-/*Rbriker i sidans avsnitt */
+/*Rubriker i sidans avsnitt */
 section h2 {
   color: #6b4936;
   font-size: 26px;
@@ -152,6 +155,7 @@ section {
   color: #493326;
   font-size: 22px;
   margin-bottom: 12px;
+  font-weight: bold;
 }
 
 /*Produktbeskrivningen */
@@ -162,18 +166,30 @@ section {
 
 /*Ändra-knappen */
 #products .btn-outline-primary {
-  color: #8b634b;
-  border-color: #8b634b;
+  background-color: #6b4936;
+  color: #ffffff;
+  border-color: #6b4936;
+  border-radius: 8px;
 }
 
 #products .btn-outline-primary:hover {
-  background-color: #8b634b;
-  color: #fffcf6;
+  background-color: #493636;
+  color: #ffffff;
+  border-color: #493326;
 }
 
 /*Ta bort-knappen */
 #products .btn-outline-danger {
+  background-color: #a65345;
+  color: #ffffff;
+  border-color: #a65345;
   border-radius: 8px;
+}
+
+#products .btn-outline-danger:hover {
+  background-color: #843e33;
+  color: #ffffff;
+  border-color: #843e33;
 }
 
 /*Mellanrum mellan de två sektionerna */
@@ -193,4 +209,13 @@ main .row.g-4 > section {
     flex: 0 0 100%;
     width: 100%;
   }
+}
+
+/*Tillgänglighetsrutan på produktkortet */
+#products .badge {
+  display: inline-block;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: normal;
 }
