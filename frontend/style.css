@@ -126,3 +126,61 @@ section {
     padding: 20px;
   }
 }
+
+/*Produktkortens utseende */
+#products .card {
+  background-color: #fffcf6;
+  border: 1px solid #d8c3a5;
+  border-radius: 12px;
+  box-shadow: 0 3px 8px rgba(73, 51, 38, 0.08);
+  margin-bottom: 0 !important;
+}
+
+/*Innehållet i produktkortet */
+#products .card-body {
+  padding: 20px;
+}
+
+/*Produktnamnet */
+#products .card-title {
+  color: #493326;
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+/*Produktbeskrivningen */
+#products .card-body p {
+  color: #493326;
+  margin-bottom: 10px;
+}
+
+/*Ändra-knappen */
+#products .btn-outline-primary {
+  color: #8b634b;
+  border-color: #8b634b;
+}
+
+/*När muspekaren hålls över ändra-knappen */
+#products .btn-outline-primary:hover {
+  background-color: #8b634b;
+  color: #fffcf6;
+}
+
+/*Mellanrum mellan de två sektionerna */
+main .row.g-4 {
+  column-gap: 24px;
+}
+
+/*Anpassar bredden på sektionerna */
+main .row.g-4 > section {
+  flex: 0 0 calc(50% - 12px);
+  width: calc(50% - 12px);
+}
+
+/*På mobil ska sektionerna ligga under varandra */
+@media (max-width: 767.98px) {
+  main .row.g-4 > section {
+    flex: 0 0 100%;
+    width: 100%;
+  }
+}
