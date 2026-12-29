@@ -40,6 +40,14 @@
             <label for="category">Kategori:</label>
             <input type="text" id="category" required />
 
+
+            <label for="image">Produktbild:</label> <!-- Rullgardinsmeny för val av produktbild -->
+            <select id="image" class="form-select">
+                <option value="">Ingen bild</option> <!-- Användaren kan välja att inte lägga till en bild -->
+                <option value="images/islatte.webp">Islatte</option> <!-- Bildsökvägar till befintliga bilder i images-mappen -->
+                <option value="images/chokladboll.webp">Chokladboll</option>
+            </select>
+
             <label for="available">Tillgänglig:</label>
             <input type="checkbox" id="available" />
 

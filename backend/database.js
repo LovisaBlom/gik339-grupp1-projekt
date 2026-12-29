@@ -17,9 +17,19 @@ name TEXT NOT NULL,
 description TEXT NOT NULL,
 price REAL NOT NULL CHECK (price > 0),
 category TEXT NOT NULL,
-available INTEGER NOT NULL CHECK (available IN (0, 1))
+available INTEGER NOT NULL CHECK (available IN (0, 1)),
+image TEXT
 )
 
 `).run();
+
+// Hämtar information om befintliga kolumner i produkttabellen 
+const columns = db.prepare("PRAGMA table_info(products)").all();
+
+// Lägger till bildkolumnen om den inte redan finns i databasen
+// Befintliga produkter behålls när tabellen uppdateras 
+if (!columns.some(column => column.name === "image")) {
+    db.prepare("ALTER TABLE products ADD COLUMN image TEXT").run();
+}
 
 module.exports = db;

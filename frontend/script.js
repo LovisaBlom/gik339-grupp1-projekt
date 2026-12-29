@@ -7,6 +7,7 @@ const descriptionInput = document.getElementById("description");
 const priceInput = document.getElementById("price");
 const categoryInput = document.getElementById("category");
 const availableInput = document.getElementById("available");
+const imageInput = document.getElementById("image");
 
 const messageBox = document.getElementById("message");
 
@@ -55,6 +56,14 @@ function renderProducts(products) {
 
         const card = document.createElement("div");
         card.classList.add("card", "mb-3");
+        
+        if (product.image) {
+            const productImage = document.createElement("img");
+            productImage.src = product.image;
+            productImage.alt = product.name;
+            productImage.classList.add("card-img-top", "img-fluid");
+            card.appendChild(productImage);
+        }
 
         const cardBody = document.createElement("div");
         cardBody.classList.add("card-body");
@@ -73,7 +82,7 @@ function renderProducts(products) {
         const category = document.createElement("p");
         category.textContent = product.category;
 
-        const available = document.createElement("p");
+        const available = document.createElement("span");
         available.classList.add("badge");
 
         if (product.available) {
@@ -97,7 +106,7 @@ function renderProducts(products) {
         const editButton = document.createElement("button");
 
         editButton.type = "button";
-        editButton.classList.add("btn", "btn-outline-primary", "btn-sm", "me-2");
+        editButton.classList.add("btn", "btn-outline-primary", "btn-sm");
         editButton.textContent = "Ändra";
 
         editButton.addEventListener("click", () => {
@@ -108,9 +117,15 @@ function renderProducts(products) {
         cardBody.appendChild(description);
         cardBody.appendChild(price);
         cardBody.appendChild(category);
-        cardBody.appendChild(available);
-        cardBody.appendChild(editButton);
-        cardBody.appendChild(deleteButton);
+
+        const buttonContainer = document.createElement("div");
+        buttonContainer.classList.add("d-flex", "align-items-center", "flex-wrap", "gap-2");
+
+        buttonContainer.appendChild(available);
+        buttonContainer.appendChild(editButton);
+        buttonContainer.appendChild(deleteButton);
+
+        cardBody.appendChild(buttonContainer);
 
         card.appendChild(cardBody);
         productList.appendChild(card);
@@ -126,6 +141,7 @@ function editProduct(product) {
     priceInput.value = product.price;
     categoryInput.value = product.category;
     availableInput.checked = product.available;
+    imageInput.value = product.image || ""; // Förifyller bildfältet med produktens bild eller lämnar det tomt om ingen bild finns
 
     formHeading.textContent = "Ändra produkt";
     submitButton.textContent = "Uppdatera produkt";
@@ -186,7 +202,8 @@ productForm.addEventListener("submit", async (event) => {
         description: descriptionInput.value,
         price: Number(priceInput.value),
         category: categoryInput.value,
-        available: availableInput.checked
+        available: availableInput.checked,
+        image: imageInput.value || null
     };
 
     const isEditing = editingProductId !== null;

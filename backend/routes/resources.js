@@ -50,7 +50,7 @@ router.post('/products', (req, res) => {
     if (!req.body || typeof req.body !== "object" || Array.isArray(req.body)) { //Natalies kod
         return res.status(400).json({ error: "Invalid request body" }); //Natalies kod
     }
-    const { name, description, price, category, available } = req.body; // Hämtar produktdata från request body.
+    const { name, description, price, category, available, image = null } = req.body; // Hämtar produktdata från request body.
     if (name === undefined || description === undefined || price === undefined || category === undefined || available === undefined) { // Delvis Natalies kod
         return res.status(400).json({ error: "Missing required fields" }); //Natalies kod
     }
@@ -71,13 +71,18 @@ router.post('/products', (req, res) => {
         return res.status(400).json({ error: "Invalid available value" }); //Natalies kod
     }
 
+    if (image !== null && typeof image !== "string") {
+        return res.status(400).json({ error: "Invalid image value" });
+    }
+
     try {
         const result = db.prepare(addResourceSql).run(
             name,
             description,
             category,
             price,
-            available ? 1 : 0
+            available ? 1 : 0,
+            image
         );
 
         const newProduct = db.prepare(getResourceByIdSql).get(result.lastInsertRowid); // Hämtar den nyligen tillagda produkten från databasen.
@@ -102,7 +107,7 @@ router.put('/products/:id', (req, res) => {
         return res.status(400).json({ error: "Invalid request body" }); //Natalies kod
     }
 
-    const {name, description, price, category, available } = req.body; // Hämtar produktdata från request body.
+    const {name, description, price, category, available, image = null } = req.body; // Hämtar produktdata från request body.
 
     if (name === undefined || description === undefined || price === undefined || category === undefined || available === undefined) { // Delvis Natalies kod
         return res.status(400).json({ error: "Missing required fields" }); //Natalies kod
@@ -122,6 +127,10 @@ router.put('/products/:id', (req, res) => {
     if (typeof available !== 'boolean') { //Natalies kod
         return res.status(400).json({ error: "Invalid available value" }); //Natalies kod
     }
+
+    if (image !== null && typeof image !== "string") {
+        return res.status(400).json({ error: "Invalid image value" });
+    }
     
     try {
         const result = db.prepare(updateResourceSql).run(
@@ -130,6 +139,7 @@ router.put('/products/:id', (req, res) => {
             category,
             price,
             available ? 1 : 0,
+            image, 
             productId
         );
 
